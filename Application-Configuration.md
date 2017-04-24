@@ -11,7 +11,8 @@ public class AppConfig{
 }
 ```
 
-Subclass of AppConfig is generated and used. It overrides redSox method:
+Subclass of AppConfig is generated and used.  
+Implementation for **@Scope("singleton")** as follow:
 - Return RedSox instance if it is in the context
-- If not, call super.redSox() to create an instance; add to context and return it.
-=> Singleton
+- If not, call super.redSox() to create an instance; add to context and return it.  
+
