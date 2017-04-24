@@ -47,7 +47,7 @@ By default, all Spring managed beans are singletons!
 **Initialization**: After an instance is created, we need to do some configuration on the instance.  
 **Destruction**: Before an instance is deleted, we need to do some cleanup on the instance.  
 
-1- Option 1: @Bean  
+1. Option 1: @Bean  
 
 ```java
 public class AppConfig {
@@ -61,7 +61,7 @@ public class AppConfig {
 _startGame_ method of Game is called after the instance is created.  
 _endGame_ method of Game is called before the instance is destroyed.  
 
-1- Option 2: @PostConstruct - @PreDestroy
+1. Option 2: @PostConstruct - @PreDestroy
 ```java
 public class Game {
    @PostConstruct
