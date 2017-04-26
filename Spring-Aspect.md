@@ -7,4 +7,5 @@ Systems are composed of several components
 ![System-wide concerns](https://github.com/Tuong-Nguyen/Spring/blob/master/wiki_images/System-wide%20concerns.JPG)
 ### Cross-cutting concerns
 With AOP, we can then cover our core application with layers of functionality. These layers can be applied declaratively throughout our application in a flexible manner without our core application even knowing they exist
+
 ![Cross-cutting concerns](https://github.com/Tuong-Nguyen/Spring/blob/master/wiki_images/cross-cutting%20concerns.JPG)
