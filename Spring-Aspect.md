@@ -1,8 +1,14 @@
 # AOP - Aspect-Oriented Programming
+
 ## Promote separation of concerns
 Systems are composed of several components
-   * Components for specific functionality
-   * Additional responsibility beyond the core functionality, such as: logging, transaction management, security
+   * Components for specific functionality  
+   * Additional responsibility beyond the core functionality, such as: logging, transaction management, security  
+
+2 problems solved by the AOP:
+* code tangling: there are many code which does not relate to main code; example: UserRepository.getUsers method may contain code for logging, checking if user has permission ...
+* code scattering: the same code appears in many places; example: logging code appears in UserRepository.getUsers, OrderRepository.getOrderById ...  
+
 ### System-wide concerns
 ![System-wide concerns](https://github.com/Tuong-Nguyen/Spring/blob/master/wiki_images/System-wide%20concerns.JPG)
 ### Cross-cutting concerns
