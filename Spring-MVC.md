@@ -10,7 +10,7 @@ Use annotation `@RequestParam`
 
 ### Example
 * Request URL: `/spittles?max=238900&count=50`
-* `SpittleController`
+* `SpitterController`
 ```java
     @RequestMapping(method=RequestMethod.GET)
     public List<Spittle> spittles(
@@ -29,7 +29,7 @@ the same as the method parameter name.
 * Request URL `/show/{spittleId}`. Two ways are the same:
    * `@PathVariable long spittleId`
    * `@PathVariable("spittleId") long spittleId`
-* `SpittleController`
+* `SpitterController`
 ```java
     @RequestMapping(value="/{spittleId}", method=RequestMethod.GET)
     public String spittle(@PathVariable long spittleId, Model model) {
@@ -37,3 +37,24 @@ the same as the method parameter name.
         return "spittle";
     }
 ```
+## Form parameters
+### Example
+JSP page `registerForm.jsp`
+```jsp
+<form method="POST">
+    First Name: <input type="text" name="firstName" /><br/>
+    Last Name: <input type="text" name="lastName" /><br/>
+    Username: <input type="text" name="username" /><br/>
+    Password: <input type="password" name="password" /><br/>
+    <input type="submit" value="Register" />
+</form>
+```
+`SpitterController`
+
+```java
+    @RequestMapping(value="/register", method=POST)
+    public String processRegistration(Spitter spitter) {
+        spitterRepository.save(spitter);
+    }
+```
+   * `Spitter` parameter has `firstName`, `lastName`, `username`, and `password` properties that will be populated from the request parameters of the same name.
