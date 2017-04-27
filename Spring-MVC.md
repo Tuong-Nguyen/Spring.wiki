@@ -58,3 +58,57 @@ JSP page `registerForm.jsp`
     }
 ```
    * `Spitter` parameter has `firstName`, `lastName`, `username`, and `password` properties that will be populated from the request parameters of the same name.
+# Validation Annotations
+## Annotations list
+| Annotation   | Description                                                                                                                     |
+|--------------|---------------------------------------------------------------------------------------------------------------------------------|
+| @AssertFalse | The annotated element must be a Boolean type and be false.                                                                      |
+| @AssertTrue  | The annotated element must be a Boolean type and be true.                                                                       |
+| @DecimalMax  | The annotated element must be a number whose value is less than or equal to a given BigDecimalString value.                     |
+| @DecimalMin  | The annotated element must be a number whose value is greater than or equal to a given BigDecimalString value.                  |
+| @Digits      | The annotated element must be a number whose value has a specified number of digits.                                            |
+| @Future      | The value of the annotated element must be a date in the future.                                                                |
+| @Max         | The annotated element must be a number whose value is less than or equal to a given value.                                      |
+| @Min         | The annotated element must be a number whose value is greater than or equal to a given value.                                   |
+| @NotNull     | The value of the annotated element must not be null.                                                                            |
+| @Null        | The value of the annotated element must be null.                                                                                |
+| @Past        | The value of the annotated element must be a date in the past.                                                                  |
+| @Pattern     | The value of the annotated element must match a given regular expression.                                                       |
+| @Size        | The value of the annotated element must be either a String, a collection, or an array whose length fits within the given range. |
+## How to use
+### Define
+Add [validation annotation](https://github.com/Tuong-Nguyen/Spring/wiki/Spring-MVC#annotations-list) before class's properties that need to be validated.
+```java
+public class Spitter {
+    private Long id;
+    @NotNull
+    @Size(min=5, max=16)
+    private String username;
+    
+    @NotNull
+    @Size(min=5, max=25)
+    private String password;
+
+    @NotNull
+    @Size(min=2, max=30)
+    private String firstName;
+
+    @NotNull
+    @Size(min=2, max=30)
+    private String lastName;
+    //...
+}
+```
+### Check errors
+* Add `@Valid` annotation before object declaration
+* Add `Errors` as parameter of method
+```java
+    public String processRegistration(
+            @Valid Spitter spitter,
+            Errors errors) {
+        if (errors.hasErrors()) {
+            return "registerForm";
+        }
+        spitterRepository.save(spitter);
+    }
+```
