@@ -104,3 +104,31 @@ public class RootConfig {
 }
 ```
 ### Simple view and controller
+#### Controller
+Create `HomeController` class in the `spitter.web.controller` package (placed in `/src/spitter/web/controllers`)
+```java
+@Controller
+public class HomeController {
+    @RequestMapping(value="/spitter/", method= RequestMethod.GET)
+    public String home(){
+        return "home";
+    }
+}
+```
+
+#### View
+Create `home.jsp` in `/web/WEB-INF/views/`
+```jsp
+<%@ taglib prefix="c" uri="http://www.springframework.org/tags" %>
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<html>
+<head>
+    <title>Welcome to Spitter</title>
+</head>
+<body>
+<h1>Welcome to Spittr</h1>
+<a href="<c:url value="/spittles" />">Spittles</a> |
+<a href="<c:url value="/spitter/register" />">Register</a>
+</body>
+</html>
+```
