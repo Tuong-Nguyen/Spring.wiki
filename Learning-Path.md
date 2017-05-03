@@ -1,6 +1,8 @@
+Spring Framework  
 Spring MVC  
-   Thymeleaf  
+    Thymeleaf  
 Spring REST  
-Spring SPA  
+Spring Data  
 Spring Boot  
 Gradle vs Maven  
+Spring Security  
