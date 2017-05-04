@@ -132,3 +132,25 @@ Create `home.jsp` in `/web/WEB-INF/views/`
 </body>
 </html>
 ```
+
+
+### Configure the Maven Proxy
+* Open **Settings** by pressing `Ctrl+Alt+S` or `File | Settings`
+* On **Settings** choose **Build, Execution, Development** -> **Build Tools** -> **Maven**
+* In **Maven** look for ** User setting file:** to get maven setting file locaion (EX: "C:\Users\mypc\.m2\setting.xml").
+* Open maven setting file **"settings.xml"**
+* Add proxy node config follow:
+```xml
+<proxies>
+   <proxy>
+     <id></id>
+     <active>true</active>
+     <protocol>http</protocol>
+     <host>proxy.tma.com.vn</host>
+     <port>8080</port>
+     <username></username>
+     <password></password>
+     <nonProxyHosts>www.google.com|*.example.com</nonProxyHosts>
+   </proxy>
+</proxies>
+
