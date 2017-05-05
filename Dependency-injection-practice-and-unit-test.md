@@ -1,0 +1,39 @@
+# Dependency Injection
+Two ways, via:
+* Constructor
+* A setter
+
+[Dependency Injection in Spring](https://github.com/Tuong-Nguyen/Spring/wiki/Dependency-Injection)
+
+# Sample
+## Class Diagram
+![Writer class diagram](https://github.com/Tuong-Nguyen/Spring/blob/master/wiki_images/DI_practice.jpg)
+
+## Implement
+Create classes and interface to package `spitter.web.services` (`/src/main/java/spitter/web/services` folder)
+* IWriter
+* Writer
+* NiceWriter
+* WriterRunner
+
+Ref: http://www.vogella.com/tutorials/SpringDependencyInjection/article.html
+
+# Unit test
+## Setup
+Use `junit` and `mockito`. Download libraries from Maven, update `pom.xml`
+```xml
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>RELEASE</version>
+        </dependency>
+        <dependency>
+            <groupId>org.mockito</groupId>
+            <artifactId>mockito-all</artifactId>
+            <version>1.9.5</version>
+        </dependency>
+```
+
+## Test
+* Create test package `spitter.web.services` (`/src/test/java/spitter/web/services` folder)
+* Create test class for `WriterRunner`
