@@ -20,12 +20,17 @@ Ref: http://www.vogella.com/tutorials/SpringDependencyInjection/article.html
 
 # Unit test
 ## Setup
-Use `junit` and `mockito`. Download libraries from Maven, update `pom.xml`
+Use `junit`, `spring-test` and `mockito`. Download libraries from Maven, update `pom.xml`
 ```xml
         <dependency>
             <groupId>junit</groupId>
             <artifactId>junit</artifactId>
             <version>RELEASE</version>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-test</artifactId>
+            <version>4.3.8.RELEASE</version>
         </dependency>
         <dependency>
             <groupId>org.mockito</groupId>
