@@ -2,10 +2,14 @@
 Use `junit` and `mockito` https://github.com/Tuong-Nguyen/Spring/wiki/Dependency-injection-practice-and-unit-test#setup
 
 # Example
+There is a `WriterRunner` class that depended on `IWriter` interface. We need to test `run` method of `WriterRunner` class and check if it called `write` method of `IWriter` or not.
+
 ![](https://github.com/Tuong-Nguyen/Spring/raw/master/wiki_images/DI_practice.jpg)
 
 ## Manual mock test
-* Mock dependency class `Writer`
+By this way, we need to mock `IWriter` and inject it to `WriterRunner` manually.
+
+* Mock dependency interface `IWriter`
 ```java
 IWriter mockWriter = mock(IWriter.class);
 ```
@@ -25,10 +29,11 @@ WriterRunner myDI = new WriterRunner(mockWriter);
 ```
 
 ## Auto inject and test mock
+Use this way, we just use annotation to define what is mock object and what is injected mock object
 * Define dependency mock object `Writer`
 ```java
     @Mock
-    private Writer writer;
+    private IWriter writer;
 ```
 * Define injected mock object `WriterRunner`
 ```java
