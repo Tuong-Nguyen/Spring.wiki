@@ -1,10 +1,13 @@
 * Web framework MVC
 * Spring IoC -> Dependency Injection
 * Integrate with other Spring objects (Spring core)
-* Data binding
-   * Parameter's names mapping to Model's properties name
-* Error handling & validation
-* File upload support
+* Controller
+   * @RequestMapping
+   * Autowiring Controller Services
+   * URI template
+   * Method arguments, ex: `HttpSession`, `HttpServletRequest`
+   * Data binding
+      * Parameter's names mapping to Model's properties name
 * Spring tag library
    * Configuration
    ```jsp
@@ -17,6 +20,8 @@
 		<form:errors path="name" />
 	</form:form>
    ```
+* Error handling & validation
+* File upload support
 * View resolution
 View name resolution is configurable through:
    * File extension
