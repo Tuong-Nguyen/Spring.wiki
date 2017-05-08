@@ -6,8 +6,11 @@
    * Autowiring Controller Services
    * URI template
    * Method arguments, ex: `HttpSession`, `HttpServletRequest`
-   * Data binding
-      * Parameter's names mapping to Model's properties name
+* Data binding
+   * Single object
+   > Parameter's names mapping to Model's properties name
+   * Composite objects, ex: One product belongs to a category 
+   * Binding lists, ex: One person has a list of contacts (One-many relationship)
 * Spring tag library
    * Configuration
    ```jsp
