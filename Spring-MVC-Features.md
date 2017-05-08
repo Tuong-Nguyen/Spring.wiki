@@ -11,6 +11,25 @@
    > Parameter's names mapping to Model's properties name
    * Composite objects, ex: One product belongs to a category 
    * Binding lists, ex: One person has a list of contacts (One-many relationship)
+* @ModelAttribute
+   * Option 1: build list items of attribute in controller method
+   ```java
+   List<String> checks = new LinkedList<>(Array.asList(new String[]{
+      "Lead Time", "Special Rate", "Requires Approval"
+   }));
+   model.addAttribute("checkOptions", checks);
+   ```
+   * **Option 2**: Use annotation `@ModelAttribute`
+   ```java
+   @ModelAttribute("checkOptions")
+   public List<String> getChecks(){
+      return new LinkedList<>(Array.asList(new String[]{
+         "Lead Time", "Special Rate", "Requires Approval"
+      }));
+   }
+   ```
+   > Use this option, we need to define model attribute only. When a request sent, all model attributes are populated for the model.
+
 * Spring tag library
    * Configuration
    ```jsp
