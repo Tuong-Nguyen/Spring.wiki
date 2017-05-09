@@ -36,11 +36,26 @@ Game game2 = context.getBean("game", Game.class);
 
 By default, all Spring managed beans are singletons!
 
-**@Scope**:  
+### Scope types  
 * singleton (default)  
-* prototype: create new instance  
-* request (web environment): singleton in Request context?  
-* session (web environment): singleton in Session context?  
+* prototype: create new instance every time the bean is injected into or retrieved from the Spring application context. 
+* request (web environment): one instance of the bean is created for each session. 
+* session (web environment): one instance of the bean is created for each request.
+
+### Scope config
+Use **@Scope** annotation with @Component or @Bean
+```java
+@Component
+@Scope(ConfigurableBeanFactory.SCOPE_PROTOTYPE)
+public class Notepad { ... }
+```
+```java
+@Bean
+@Scope(ConfigurableBeanFactory.SCOPE_PROTOTYPE)
+public Notepad notepad() {
+    return new Notepad();
+}
+```
 
 ## Initialization & Destruction
 
