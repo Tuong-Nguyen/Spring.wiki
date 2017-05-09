@@ -1,17 +1,18 @@
-* Web framework MVC
-* Spring IoC -> Dependency Injection
-* Integrate with other Spring objects (Spring core)
-* Controller
+# Features
+## Web framework MVC
+## Spring IoC -> Dependency Injection
+## Integrate with other Spring objects (Spring core)
+## Controller
    * @RequestMapping
    * Autowiring Controller Services
    * URI template
    * Method arguments, ex: `HttpSession`, `HttpServletRequest`
-* Data binding
+## Data binding
    * Single object
    > Parameter's names mapping to Model's properties name
    * Composite objects, ex: One product belongs to a category 
    * Binding lists, ex: One person has a list of contacts (One-many relationship)
-* @ModelAttribute
+## @ModelAttribute
    * Option 1: build list items of attribute in controller method
    ```java
    List<String> checks = new LinkedList<>(Array.asList(new String[]{
@@ -29,22 +30,34 @@
    }
    ```
    > Use this option, we need to define model attribute only. When a request sent, all model attributes are populated for the model.
-
-* Spring tag library
-   * Configuration
+## @SessionAttribute
+Allow we decide which model's attributes will be copied to HttpSession before render the view
+```java
+@Controller
+@SessionAttributes("myModelAttribute")
+public class MyController {
+   //...
+   @ModelAttribute("myModelAttribute")
+   public MyModel getMyModel(){
+       //...
+   }
+}
+```
+## Spring tag library
+### Configuration
    ```jsp
    <%@ taglib prefix="form" uri="http://www.springframework.org/tags/form"%>
    ```
-   * Usage:
+### Usage:
    ```jsp
 	<form:form method="post" modelAttribute="userForm" action="${userActionUrl}">
 		<form:input path="name" type="text" /> <!-- bind to user.name-->
 		<form:errors path="name" />
 	</form:form>
    ```
-* Error handling & validation
-* File upload support
-* View resolution
+## Error handling & validation
+## File upload support
+## View resolution
 View name resolution is configurable through:
    * File extension
    * Accept header content type
