@@ -20,7 +20,7 @@ There is a `WriterRunner` class that depended on `IWriter` interface. We need to
       * `IWriter` object must not be null
       * `IWriter` is an instance of `NiceWriter`
       * `WriterRunner` class's `getWriter` method return a writer is `NiceWriter`
-
+* Write a mock test to test the case when WriterRunner's `run` method is called, IWriter's `write` method is also called.
 
 ## Manual mock test
 By this way, we need to mock `IWriter` and inject it to `WriterRunner` manually.
