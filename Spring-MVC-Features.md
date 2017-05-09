@@ -43,6 +43,15 @@ public class MyController {
    }
 }
 ```
+### SessionStatus
+The session attribute is removed **only when** `sessionStatus.setComplete()` was called
+```java
+@RequestMapping(method = RequestMethod.POST)
+public void doSomething(@ModelAttribute("myModel") MyModel model, SessionStatus sessionStatus){
+   //...
+   sessionStatus.setComplete();
+}
+```
 ## Spring tag library
 ### Configuration
    ```jsp
