@@ -52,6 +52,19 @@ public void doSomething(@ModelAttribute("myModel") MyModel model, SessionStatus 
    sessionStatus.setComplete();
 }
 ```
+## @ResponseBody and @RequestBody
+* @ResponseBody: method returned value will be written to the http response automatically.
+* @RequestBody: incoming request body will be converted to the parameter object.
+   * HttpMessageConverter is used to convert request body *string* to parameter *object*. The string can be a serialized JSON object.
+```java
+@RequestMapping("/request")
+@ResponseBody
+public String request(@RequestBody Resource resource) {
+    System.out.println(resource);
+    // Send out an email for request
+    return "The request has been sent for approval";
+}
+```
 ## Spring tag library
 ### Configuration
    ```jsp
