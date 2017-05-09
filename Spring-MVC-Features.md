@@ -79,8 +79,8 @@ public String request(@RequestBody Resource resource) {
 	</form:form>
    ```
 ## Error handling & validation
-### Validators
-Used to validate a model class
+Validate a model class
+### Use validators
 #### Create a validator
 * Create a class implement `Validator` interface
 * Override `supports` and `validate` method
@@ -108,6 +108,28 @@ public String saveModel(@Valid @ModelAttribute MyModel myModel, Errors errors) {
     }
 }
 ```
+### Use Hibernate validators
+* Import `hibernate-validator` library
+* Use annotations as:
+   * Field-level constraints
+   ```java
+   @NotNull
+   private String manufacturer;
+   ```
+   * Property-level constraints
+   ```java
+   @NotNull
+   public String getManufacturer() {
+       return manufacturer;
+   }
+   ```
+   * Class-level constraints 
+   ```java
+   @ValidPassengerCount
+   public class Car { ... }
+   ```
+> Hibernate Validator 5.x is the reference implementation [Bean Validation 1.1](http://beanvalidation.org/1.1/spec/)
+
 ## File upload support
 ## View resolution
 View name resolution is configurable through:
