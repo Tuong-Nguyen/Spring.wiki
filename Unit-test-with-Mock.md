@@ -6,6 +6,22 @@ There is a `WriterRunner` class that depended on `IWriter` interface. We need to
 
 ![](https://github.com/Tuong-Nguyen/Spring/raw/master/wiki_images/DI_practice.jpg)
 
+## Expectation
+* Apply dependency injection
+* Use `@Autowired`
+* There are test classes with test cases:
+   * `WriterRunner` run with `Writer` (use `@ContextConfiguration`)
+      * `WriterRunner` object must not be null
+      * `IWriter` object must not be null
+      * `IWriter` is an instance of `Writer`
+      * `WriterRunner` class's `getWriter` method return a writer is `Writer`
+   * `WriterRunner` run with `NiceWriter`
+      * `WriterRunner` object must not be null
+      * `IWriter` object must not be null
+      * `IWriter` is an instance of `NiceWriter`
+      * `WriterRunner` class's `getWriter` method return a writer is `NiceWriter`
+
+
 ## Manual mock test
 By this way, we need to mock `IWriter` and inject it to `WriterRunner` manually.
 
