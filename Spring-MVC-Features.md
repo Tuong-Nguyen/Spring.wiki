@@ -12,7 +12,8 @@
    > Parameter's names mapping to Model's properties name
    * Composite objects, ex: One product belongs to a category 
    * Binding lists, ex: One person has a list of contacts (One-many relationship)
-## @ModelAttribute
+## Annotations
+### @ModelAttribute
    * Option 1: build list items of attribute in controller method
    ```java
    List<String> checks = new LinkedList<>(Array.asList(new String[]{
@@ -30,7 +31,7 @@
    }
    ```
    > Use this option, we need to define model attribute only. When a request sent, all model attributes are populated for the model.
-## @SessionAttribute
+### @SessionAttribute
 Allow we decide which model's attributes will be copied to HttpSession before render the view
 ```java
 @Controller
@@ -43,7 +44,7 @@ public class MyController {
    }
 }
 ```
-### SessionStatus
+#### SessionStatus
 The session attribute is removed **only when** `sessionStatus.setComplete()` was called
 ```java
 @RequestMapping(method = RequestMethod.POST)
@@ -52,7 +53,7 @@ public void doSomething(@ModelAttribute("myModel") MyModel model, SessionStatus 
    sessionStatus.setComplete();
 }
 ```
-## @ResponseBody and @RequestBody
+### @ResponseBody and @RequestBody
 * @ResponseBody: method returned value will be written to the http response automatically.
 * @RequestBody: incoming request body will be converted to the parameter object.
    * HttpMessageConverter is used to convert request body *string* to parameter *object*. The string can be a serialized JSON object.
@@ -78,6 +79,35 @@ public String request(@RequestBody Resource resource) {
 	</form:form>
    ```
 ## Error handling & validation
+### Validators
+Used to validate a model class
+#### Create a validator
+* Create a class implement `Validator` interface
+* Override `supports` and `validate` method
+   * `supports`: check if a specific instance of a class can be validate from this validator'
+   * `validate`: define the rules
+
+#### Indicate the controller use the validator
+* Init a binder
+* Add the validator to it
+```java
+@InitBinder
+public void initBinder(WebDataBinder binder) {
+    binder.addValidators(new MyValidator());
+}
+```
+#### Check valid a model attribute
+* Import `validation-api` library
+* Use **@Valid** annotation before @ModelAttribute parameter and add **Errors** as parameter
+```java
+public String saveModel(@Valid @ModelAttribute MyModel myModel, Errors errors) {
+    if (!erros.hasErrors()){
+        // validated!
+    } else {
+        // not validated!
+    }
+}
+```
 ## File upload support
 ## View resolution
 View name resolution is configurable through:
