@@ -129,6 +129,17 @@ public String saveModel(@Valid @ModelAttribute MyModel myModel, Errors errors) {
    public class Car { ... }
    ```
 > Hibernate Validator 5.x is the reference implementation [Bean Validation 1.1](http://beanvalidation.org/1.1/spec/)
+### Exception handling
+#### @ExceptionHandler
+Handling exceptions in specific handler *classes* or *methods*
+```java
+  @ExceptionHandler(Exception.class)
+  public String handleError(HttpServletRequest req) {
+     return "controller_error";
+  }
+```
+#### Handle global exception with HandlerExceptionResolver
+* Create a class that implements `HandlerExceptionResolver`
 
 ## File upload support
 ## View resolution
