@@ -30,10 +30,11 @@
 * Register
 * User's detail
 * User's courses
-* List/find/enroll a course
+* List/find/view/enroll a course
 
 ## Admin
 * List/find/add/update/delete course
+* Add/remove lessons to course
 
 # Wire frames
 ## Register and Login
