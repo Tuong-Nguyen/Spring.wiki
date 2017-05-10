@@ -33,14 +33,14 @@
 ## User
 * Login
 * Register
-* View/update user's detail
-* View/unenroll user's courses
+* View/update user's detail (Tao)
+* View/unenroll user's courses (Tao)
 * List/find/view/enroll a course
 
 ## Admin
-* List/find/add/update/delete course
-* Add/remove lessons to course
-* Approve/reject enrollment
+* List/find/add/update/delete course (Kim)
+* Add/remove lessons to course (Kim)
+* Approve/reject enrollment (Tao)
 
 # Wire frames
 ## Register and Login
