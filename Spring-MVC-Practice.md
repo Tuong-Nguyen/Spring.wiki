@@ -19,10 +19,11 @@
 * Pax
 * IsActive
 ## Enrollment
+* ID
 * User
 * Course
-* IsApproved
-* IsRejected
+* EnrollDate
+* Status (None, Approved, Rejected)
 ## Lesson
 * ID
 * Title
