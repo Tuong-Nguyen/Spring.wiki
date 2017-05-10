@@ -160,3 +160,16 @@ View name resolution is configurable through:
 ![Login](http://www.welie.com/patterns/images/login-wf.gif)
 ### Course catalog
 ![Course catalog](http://www.malloryhaackdesign.com/img/portfolio/beo_wireframe.jpg)
+## Update
+### Models
+* Course model
+   * ID
+   * Title
+   * Description
+   * StartDate
+   * EndDate
+   * IsActive
+   * Lessons
+* Lesson model
+   * ID
+   * Title
