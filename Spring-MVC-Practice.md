@@ -10,15 +10,19 @@
 * Email
 * Birthday
 * Gender
-* Courses (list of courses)
 ## Course
 * ID
 * Title
 * Description
 * StartDate
 * EndDate
+* Pax
 * IsActive
-* Lessons (list of Lesson)
+## Enrollment
+* User
+* Course
+* IsApproved
+* IsRejected
 ## Lesson
 * ID
 * Title
@@ -28,13 +32,14 @@
 ## User
 * Login
 * Register
-* User's detail
-* User's courses
+* View/update user's detail
+* View/unenroll user's courses
 * List/find/view/enroll a course
 
 ## Admin
 * List/find/add/update/delete course
 * Add/remove lessons to course
+* Approve/reject enrollment
 
 # Wire frames
 ## Register and Login
