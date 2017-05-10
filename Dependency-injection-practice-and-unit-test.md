@@ -44,6 +44,7 @@ Use `junit`, `spring-test` and `mockito`. Download libraries from Maven, update 
 * Create test class for `WriterRunner`
 ### Steps to auto wiring and test dependency injection
 * Create dependent and independent classes with **@Component** annotation
+> They are considered as candidates for auto detection when using configuration annotations and class-path scanning.
 ```java
 @Component
 public class WriterRunner { ... }
@@ -52,7 +53,8 @@ public class WriterRunner { ... }
 @Component
 public class Writer implements IWriter { ... }
 ```
-* Add @Autowired to constructor or setter of dependent class
+* Add @Autowired to constructor or field or setter of dependent class
+> They will be autowired by Spring's DI facilities
 ```java
     @Autowired
     public WriterRunner(IWriter writer) {
@@ -63,8 +65,9 @@ public class Writer implements IWriter { ... }
     @Autowired
     public void setWriter(IWriter writer) { this.writer = writer; }
 ```
-* Define a config class for Application context
+* Bootstrapping @Configuration, the classes may be processed by Spring container to generate beans.
    * Use @Import
+   > Defining the classes will be used, they no need marked as @Component
    ```java
       @Configuration
       @Import({Writer.class, WriterRunner.class})
@@ -72,6 +75,7 @@ public class Writer implements IWriter { ... }
       }
    ```
    * Use @ComponentScan
+   > Scanning all class marked as component in a package
    ```java
       @Configuration
       @ComponentScan("spitter.web.services")
