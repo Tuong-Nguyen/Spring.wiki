@@ -15,3 +15,28 @@ Systems are composed of several components
 With AOP, we can then cover our core application with layers of functionality. These layers can be applied declaratively throughout our application in a flexible manner without our core application even knowing they exist
 
 ![Cross-cutting concerns](https://github.com/Tuong-Nguyen/Spring/blob/master/wiki_images/cross-cutting%20concerns.JPG)
+
+# How Spring implements AOP
+
+```java
+@EnableAspectJAutoProxy //Enable AOP
+public class AppConfig{
+}
+```
+
+Proxy class is generated which wraps the used class.
+
+## Spring limitation
+
+AOP is applied for public methods of Spring managed beans.
+
+## Terminologies
+
+Join Cross
+Join Point
+Advice
+@Before
+@After
+@Throw
+@Finally
+@Around
