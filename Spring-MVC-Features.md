@@ -1,6 +1,8 @@
 # Features
 ## Web framework MVC
 ## Spring IoC -> Dependency Injection
+*** DI method**
+*** Factory**
 ## Integrate with other Spring objects (Spring core)
 ## Controller
    * @RequestMapping
