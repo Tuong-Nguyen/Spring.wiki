@@ -39,8 +39,8 @@ By default, all Spring managed beans are singletons!
 ### Scope types  
 * singleton (default)  
 * prototype: create new instance every time the bean is injected into or retrieved from the Spring application context. 
-* request (web environment): one instance of the bean is created for each session. 
-* session (web environment): one instance of the bean is created for each request.
+* request (web environment): one instance of the bean is created for each request. 
+* session (web environment): one instance of the bean is created for each session.
 
 ### Scope config
 Use **@Scope** annotation with @Component or @Bean
