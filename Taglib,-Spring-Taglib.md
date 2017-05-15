@@ -1,4 +1,11 @@
-# Import taglib
+# Overview
+The JavaServer Pages Standard Tag Library (JSTL) is a collection of useful JSP tags which encapsulates the core functionality common to many JSP applications.
+JSTL has support for common, structural tasks such as iteration and conditionals, tags for manipulating XML documents, internationalization tags, and SQL tags. It also provides a framework for integrating the existing custom tags with the JSTL tags.
+
+Click [here](https://www.tutorialspoint.com/jsp/jsp_standard_tag_library.htm) to more about taglib.
+# Install taglib libraries:
+To install to your project you can use the maven dependecy config or dowload a taglib.jar file and paste to webapps\ROOT\WEB-INF\lib directory.
+# Declaring taglib
 ### Syntax:
 **`< %@ taglib prefix="tagname" uri="tag url" %>`**
 ### With: 
