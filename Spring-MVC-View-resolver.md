@@ -1,8 +1,34 @@
-# XmlViewResolver
-* Use bean definitions in a dedicated XML file for view definitions, specified by resource location.
-* XML file default location is `/WEB-INF/views.xml`
+# Overview
+* Enable to render models in the browser without any implementation to specify view.
+* Maps view names to actual views
+* Built-in view resolvers:
+   * InternalResourceViewResolver
+   * XmlViewResolver
+   * ...
 
-## How to use
+# Types
+## InternalResourceViewResolver
+Allow use to set properties, such as `prefix` or `sufix` to the **view name** to generate the view page
+### Use cases
+Put JSP files as views under *WEB-INF*, to hide them from direct access (entered URL). Only controllers will be able to access them.
+### Example
+```java
+    @Bean
+    public ViewResolver viewResolver() {
+        InternalResourceViewResolver resolver = new InternalResourceViewResolver();
+        resolver.setPrefix("/WEB-INF/views/");
+        resolver.setSuffix(".jsp");
+        resolver.setExposeContextBeansAsAttributes(true);
+        return resolver;
+    }
+```
+## XmlViewResolver
+* Accepts a configuration file written in XML with the same *DTD* as Spring's XML bean factories
+* XML file default location is `/WEB-INF/views.xml`
+* Implement `Ordered` interface to allow for flexible participation in ViewResolver chaining
+### Use cases
+Some special views could be defined via XmlViewResolver (give it a `order` value) while all remaining views could be resolved by other view resolver
+### Example
 * Define a bean that return XmlViewResolver as ViewResolver in `WebConfig`
 * Create a `views.xml` in `/WEB-INF/views.xml` by default or in `resources` (path `src/main/resources`)
    ```xml
@@ -23,16 +49,18 @@
         return resolver;
     }
 ```
-# ContentNegotiatingViewResolver
+## ContentNegotiatingViewResolver
 * Delegates to other `ViewResolver` to resolve a view based on the request file name or *Accept* header
 * Set `order` for the view resolvers to help work properly.
 * View resolver uses request **media type** to select a suitable **view** for request.
 
-**Example:** The following requests has the same result:
-* If request path is `/view.html`, the view resolver will look for a view that has `text/html` content type (base on file extension)
-* A request for `/view` with `text/html` request `Accept` header.
+### Use cases
+Dishes out JSON, XML or other formatted data with the same components. For example: we have data of a user list. For each type of request user makes, our application returns corresponding formatted data.
+* `/users.xml` return users list in XML format
+* `/users.json` return users list in JSON format
+* `/users` return users list in HTML format
 
-## How to use
+### Example
 * Override `configureContentNegotiation`, set default content is `html`, supports `xml` and `json` only.
 > * Creates a `ContentNegotiationManager` and configures it with one or more `ContentNegotiationStrategy` instances. 
 > * The order in which strategies are configured is fixed
@@ -56,6 +84,10 @@
         return cnViewResolver;
     }
 ```
+***
+**Ref: https://spring.io/blog/2013/05/11/content-negotiation-using-spring-mvc**
+## Custom view resolver (JsonViewResolver)
+### Prerequisite
 * Import `com.fasterxml.jackson.core` library
 ```xml
         <dependency>
@@ -68,7 +100,8 @@
    * Open *Project Structure*, go to **Artifacts**, add all `com.fasterxml.jackson.core:jackson-xxxx` libraries to    output
    * Build Artifacts
 
-* Define a custom view resolver, ex: `JsonViewResolver`
+### Implementation
+* Define a custom view resolver, ex: `JsonViewResolver`, that implement **`ViewResolver`**
 ```java
 public class JsonViewResolver implements ViewResolver {
     @Override
@@ -88,8 +121,5 @@ public class JsonViewResolver implements ViewResolver {
         return resolver;
     }
 ```
-* Add `@XmlRootElement(name="user")` before `AccountModel` class
-
-***
-**Ref: https://spring.io/blog/2013/05/11/content-negotiation-using-spring-mvc**
+* Add `@XmlRootElement(name="user")` before the class model we need to get XML formatted data
 
