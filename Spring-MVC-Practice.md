@@ -59,6 +59,9 @@
    * Min length: 8
    * Max length: 25
    * Must contain at least one lower case letter, one upper case letter, one digit and one of these special characters `~!@#$%^&*()_+`
+* Confirm Password
+   * Required
+   * Match `Password`
 * Email
    * Required
    * Valid email
@@ -112,6 +115,17 @@
 * Status
    * Default: None
 
+## Assignments
+* Tao:
+   * [Login](https://github.com/Tuong-Nguyen/Spring/wiki/Spring-MVC-Practice#login)
+   * [Register](https://github.com/Tuong-Nguyen/Spring/wiki/Spring-MVC-Practice#register)
+   * [Enrollment](https://github.com/Tuong-Nguyen/Spring/wiki/Spring-MVC-Practice#enrollment)
+* Kim:
+   * [Course](https://github.com/Tuong-Nguyen/Spring/wiki/Spring-MVC-Practice#course)
+   * [Lesson](https://github.com/Tuong-Nguyen/Spring/wiki/Spring-MVC-Practice#lesson)
+   * Update wiki for validation
+
+**Must read: https://github.com/Tuong-Nguyen/Spring/wiki/Spring-MVC-Validation**
 
 # Wire frames
 ## Register and Login
