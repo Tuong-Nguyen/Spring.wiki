@@ -42,6 +42,77 @@
 * Add/remove lessons to course (Kim)
 * Approve/reject enrollment (Tao)
 
+# Validations
+## Login
+* Username: required
+* Password: required
+
+## Register
+* Username
+   * Required
+   * Unique
+   * Can not be changed
+   * Min length: 5
+   * Max length: 25
+* Password
+   * Required
+   * Min length: 8
+   * Max length: 25
+   * Must contain at least one lower case letter, one upper case letter, one digit and one of these special characters `~!@#$%^&*()_+`
+* Email
+   * Required
+   * Valid email
+* Birthday
+   * Required
+   * Valid date
+   * At least 13 years old
+* Gender
+   * Required
+
+## Course
+* Title
+   * Required
+   * Max length: 255
+* Description
+   * Required
+* StartDate
+   * Required
+   * Valid date
+* EndDate
+   * Required
+   * Valid date
+   * Must be greater than StartDate
+* Pax
+   * Required
+   * Min: 15
+   * Max: 100
+* IsActive
+   * Default: false
+* Lessons
+   * Required
+   * At least 3 lessons
+
+## Lesson
+* Title
+   * Required
+   * Max length: 255
+* Description
+   * Required
+
+## Enrollment
+* (Course, User) must be unique, a user can not enroll a course more than 1 time
+* Course
+   * Required
+* User
+   * Required
+* EnrollDate
+   * Required
+   * Valid date
+   * Must be earlier than Course's StartDate
+* Status
+   * Default: None
+
+
 # Wire frames
 ## Register and Login
 ![Register](https://www.researchgate.net/profile/Jesus_Sanchez_Cuadrado/publication/283526120/figure/fig12/AS:307259440680968@1450267767530/Figure-A29-Wireframe-for-the-%27search%27-screen.png)
