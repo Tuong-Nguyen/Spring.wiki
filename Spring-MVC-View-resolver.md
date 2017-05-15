@@ -33,8 +33,63 @@
 * A request for `/view` with `text/html` request `Accept` header.
 
 ## How to use
+* Override `configureContentNegotiation`, set default content is `html`, supports `xml` and `json` only.
+> * Creates a `ContentNegotiationManager` and configures it with one or more `ContentNegotiationStrategy` instances. 
+> * The order in which strategies are configured is fixed
+```java
+    @Override
+    public void configureContentNegotiation
+            (ContentNegotiationConfigurer configurer) {
+        configurer
+                .defaultContentType(MediaType.TEXT_HTML)
+                .mediaType("xml", MediaType.APPLICATION_XML)
+                .mediaType("json", MediaType.APPLICATION_JSON);
+    }
+```
+
 * Define a bean that return `ContentNegotiatingViewResolver` as ViewResolver in `WebConfig`
-   * Set a list of `ViewResolver` for `ContentNegotiatingViewResolver`
-   * Define a list of media types for `ContentNegotiationManager`
-   * Set content manager for `ContentNegotiatingViewResolver`
-   * Set a list of default `View` 
+```java
+    @Bean
+    public ViewResolver contentNegotiatingViewResolver(ContentNegotiationManager manager){
+        ContentNegotiatingViewResolver cnViewResolver = new ContentNegotiatingViewResolver();
+        cnViewResolver.setContentNegotiationManager(manager);
+        return cnViewResolver;
+    }
+```
+* Import `com.fasterxml.jackson.core` library
+```xml
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+            <version>2.8.7</version>
+        </dependency>
+```
+* **Must do:**
+   * Open *Project Structure*, go to **Artifacts**, add all `com.fasterxml.jackson.core:jackson-xxxx` libraries to    output
+   * Build Artifacts
+
+* Define a custom view resolver, ex: `JsonViewResolver`
+```java
+public class JsonViewResolver implements ViewResolver {
+    @Override
+    public View resolveViewName(String viewName, Locale locale)
+            throws Exception {
+        MappingJackson2JsonView view = new MappingJackson2JsonView();
+        view.setPrettyPrint(true);
+        return view;
+    }
+}
+```
+* Add `JsonViewResolver` bean
+```java
+    @Bean
+    public ViewResolver jsonViewResolver(){
+        JsonViewResolver resolver = new JsonViewResolver();
+        return resolver;
+    }
+```
+* Add `@XmlRootElement(name="user")` before `AccountModel` class
+
+***
+**Ref: https://spring.io/blog/2013/05/11/content-negotiation-using-spring-mvc**
+
