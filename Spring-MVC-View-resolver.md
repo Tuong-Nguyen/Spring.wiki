@@ -23,3 +23,18 @@
         return resolver;
     }
 ```
+# ContentNegotiatingViewResolver
+* Delegates to other `ViewResolver` to resolve a view based on the request file name or *Accept* header
+* Set `order` for the view resolvers to help work properly.
+* View resolver uses request **media type** to select a suitable **view** for request.
+
+**Example:** The following requests has the same result:
+* If request path is `/view.html`, the view resolver will look for a view that has `text/html` content type (base on file extension)
+* A request for `/view` with `text/html` request `Accept` header.
+
+## How to use
+* Define a bean that return `ContentNegotiatingViewResolver` as ViewResolver in `WebConfig`
+   * Set a list of `ViewResolver` for `ContentNegotiatingViewResolver`
+   * Define a list of media types for `ContentNegotiationManager`
+   * Set content manager for `ContentNegotiatingViewResolver`
+   * Set a list of default `View` 
