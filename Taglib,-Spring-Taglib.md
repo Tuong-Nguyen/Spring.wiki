@@ -1,4 +1,4 @@
-# import taglib
+# Import taglib
 ### Syntax:
 **`< %@ taglib prefix="tagname" uri="tag url" %>`**
 ### With: 
