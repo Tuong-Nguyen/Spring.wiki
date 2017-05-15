@@ -84,6 +84,7 @@ Dishes out JSON, XML or other formatted data with the same components. For examp
         return cnViewResolver;
     }
 ```
+* Add [JsonViewResolver](https://github.com/Tuong-Nguyen/Spring/wiki/Spring-MVC-View-resolver#custom-view-resolver-jsonviewresolver)
 ***
 **Ref: https://spring.io/blog/2013/05/11/content-negotiation-using-spring-mvc**
 ## Custom view resolver (JsonViewResolver)
