@@ -120,10 +120,10 @@
    * [Login](https://github.com/Tuong-Nguyen/Spring/wiki/Spring-MVC-Practice#login)
    * [Register](https://github.com/Tuong-Nguyen/Spring/wiki/Spring-MVC-Practice#register)
    * [Enrollment](https://github.com/Tuong-Nguyen/Spring/wiki/Spring-MVC-Practice#enrollment)
+   * Update wiki for validation
 * Kim:
    * [Course](https://github.com/Tuong-Nguyen/Spring/wiki/Spring-MVC-Practice#course)
    * [Lesson](https://github.com/Tuong-Nguyen/Spring/wiki/Spring-MVC-Practice#lesson)
-   * Update wiki for validation
 
 **Must read: https://github.com/Tuong-Nguyen/Spring/wiki/Spring-MVC-Validation**
 
