@@ -127,6 +127,8 @@
 
 **Must read: https://github.com/Tuong-Nguyen/Spring/wiki/Spring-MVC-Validation**
 
+**Deadline: end of day 15/05/2017**
+
 # Wire frames
 ## Register and Login
 ![Register](https://www.researchgate.net/profile/Jesus_Sanchez_Cuadrado/publication/283526120/figure/fig12/AS:307259440680968@1450267767530/Figure-A29-Wireframe-for-the-%27search%27-screen.png)
