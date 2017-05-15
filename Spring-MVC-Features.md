@@ -102,3 +102,5 @@ View name resolution is configurable through:
    * Bean names
    * A properties file
    * Custom `ViewResolver` implementation
+
+[View Resolvers](https://github.com/Tuong-Nguyen/Spring/wiki/Spring-MVC-View-resolver)
