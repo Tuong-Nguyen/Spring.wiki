@@ -23,6 +23,8 @@ public class Game{
 ```
 
 **Constructor**: mandatory dependency  
+**> Only one constructor is autowired**
+
 **Setter**: optional dependency - Client is able to not call the setter and the class uses the default dependency.  
 
 ## Bean Scope
