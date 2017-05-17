@@ -1,4 +1,5 @@
 Define a custom formatter to binds fields value using annotation.
+
 Steps to create a new custom formatter annotation:
 - Creating our Formatter implements `Formatter<Date>` interface with `<Date>` is data type that is expected to bind.
 
@@ -20,6 +21,7 @@ Create a class implements `AnnotationFormatterFactory<VNDateFormat>` interface w
 ![Binding Annotation to Formatter](https://github.com/Tuong-Nguyen/Spring/blob/master/wiki_images/Binding%20Annotation%20to%20Formatter.png)
 
 Override:
+
  `getFieldTypes `method to return the types of fields the annotation may be used on.
 
  `getPrinter `and `getParser ` method by getting arguments (e.g `pattern `value) from annotation to pass into Formatter.
