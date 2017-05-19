@@ -8,6 +8,7 @@
 ## Indicate the controller use the validator
 * Init a binder
 * Add the validator to it
+* When use `@InitBinder` the other validation will be **Ignore** (hibernate validation annotation, javax validation annotation....)
 ```java
 @InitBinder
 public void initBinder(WebDataBinder binder) {
