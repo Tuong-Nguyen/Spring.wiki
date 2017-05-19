@@ -74,6 +74,7 @@ If the hibernate validation annotation not work you must add the `com.faster.xml
 * Don't use `@InitBindder`
 * Create the validation object and user `validate()` function.
 ```java
+@RequestMapping(value = "/register/", method = RequestMethod.POST)
 public String register(@Valid @ModelAttribute("account") Account account, BindingResult result, HttpServletRequest request, SessionStatus status) {
         //new AccountValidator().validate(account, result); //use with validate annotation
         if(result.hasErrors()){
@@ -82,5 +83,6 @@ public String register(@Valid @ModelAttribute("account") Account account, Bindin
 ```
 * The `BindingResult result` parameter must follow the `@Valid | @Validated` parameter
 ```java
+@RequestMapping(value = "/register/", method = RequestMethod.POST)
 public String register(@Valid @ModelAttribute("account") Account account, BindingResult result,...)
 ```
