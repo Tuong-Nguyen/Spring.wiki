@@ -26,6 +26,11 @@ Create a class implements `AnnotationFormatterFactory<VNDateFormat>` interface w
 
 ![Binding Annotation to Formatter](https://github.com/Tuong-Nguyen/Spring/blob/master/wiki_images/Binding%20Annotation%20to%20Formatter.png)
 
+```java
+class Test {
+}
+```
+
 Override:
 
  `getFieldTypes `method to return the types of fields the annotation may be used on.
