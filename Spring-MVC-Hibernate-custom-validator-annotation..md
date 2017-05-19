@@ -57,6 +57,6 @@ public class CheckPassValidator implements ConstraintValidator<CheckPass, String
 ```
 # Use:
 ```java
-@CheckPass(message = "The password must contain numberic character, lowcase character, upcase character, special character, and more then 8 chararcters")
+    @CheckPass(message = "The password must contain numberic character, lowcase character, upcase character, special character, and more then 8 chararcters")
     private String pass;
 ```
