@@ -68,8 +68,9 @@ public String saveModel(@Valid @ModelAttribute MyModel myModel, Errors errors) {
 
 
 ## Note:
-### The Validation Annotation not work:
-If the hibernate validation annotation not work you must add the `com.faster.xml:classmate` and `jboss logging` libraries to your project.
+### The Hibernate Validation Annotation not work:
+If the hibernate validation annotation not work you must add the `com.faster.xml:classmate` and `org.jboss.logging » jboss-logging` libraries to your project because the hibernate validation is compiled dependencies on `com.faster.xml:classmate`, `javax.validation » validation-api` and `org.jboss.logging » jboss-logging`.
+
 ### Making the validation object and validation annotation work together:
 * Don't use `@InitBindder`
 * Create the validation object and user `validate()` function.
