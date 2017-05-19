@@ -77,7 +77,7 @@ If the hibernate validation annotation not work you must add the `com.faster.xml
 ```java
 @RequestMapping(value = "/register/", method = RequestMethod.POST)
 public String register(@Valid @ModelAttribute("account") Account account, BindingResult result, HttpServletRequest request, SessionStatus status) {
-        //new AccountValidator().validate(account, result); //use with validate annotation
+        new AccountValidator().validate(account, result); //use with validate annotation
         if(result.hasErrors()){
             return "account/register";
         }
