@@ -80,7 +80,7 @@ public String register(@Valid @ModelAttribute("account") Account account, Bindin
             return "account/register";
         }
 ```
-* The `BindingResult result` parameter must follow behind the `@Valid | @Validated` parameter
+* The `BindingResult result` parameter must follow the `@Valid | @Validated` parameter
 ```java
 public String register(@Valid @ModelAttribute("account") Account account, BindingResult result,...)
 ```
