@@ -65,3 +65,22 @@ public String saveModel(@Valid @ModelAttribute MyModel myModel, Errors errors) {
 | @Past        | The value of the annotated element must be a date in the past.                                                                  |
 | @Pattern     | The value of the annotated element must match a given regular expression.                                                       |
 | @Size        | The value of the annotated element must be either a String, a collection, or an array whose length fits within the given range. |
+
+
+## Note:
+### The Validation Annotation not work:
+If the hibernate validation annotation not work you must add the `com.faster.xml:classmate` and `jboss logging` libraries to your project.
+### Making the validation object and validation annotation work together:
+* Don't use `@InitBindder`
+* Create the validation object and user `validate()` function.
+```java
+public String register(@Valid @ModelAttribute("account") Account account, BindingResult result, HttpServletRequest request, SessionStatus status) {
+        //new AccountValidator().validate(account, result); //use with validate annotation
+        if(result.hasErrors()){
+            return "account/register";
+        }
+```
+* The `BindingResult result` parameter must follow behind the `@Valid | @Validated` parameter
+```java
+public String register(@Valid @ModelAttribute("account") Account account, BindingResult result,...)
+```
