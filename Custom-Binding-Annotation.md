@@ -55,6 +55,10 @@ public class VNDateFormatter implements Formatter<Date> {
 
 Declare parameters for Formatter as `pattern` field and override two methods `parse` and `print` to custom for binding.
 
+`parse` method: parse an instance of Date data type from the formatted representation from the client.
+
+`print` method: print an instance of Date data type for display in the client.
+
 
 ### - Creating Annotation
 
