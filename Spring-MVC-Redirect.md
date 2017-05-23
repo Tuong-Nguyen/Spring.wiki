@@ -23,7 +23,7 @@ When user posts a form data and delegates the execution flow to another controll
 ## With *RedirectAttributes*
 ```java
     @RequestMapping(value="/redirectWithRedirectAttributes")
-    public String redirectWithUsingRedirectAttributes(RedirectAttributes attributes) {
+    public String sendDataUsingRedirectAttributes(RedirectAttributes attributes) {
         attributes.addAttribute("attribute", "redirectWithRedirectAttributes");
         return "redirect:/redirectedUrl";
     }
@@ -33,6 +33,23 @@ When user posts a form data and delegates the execution flow to another controll
     @RequestMapping(value="/redirectedUrl", params="attribute")
     public String getDataFromRedirectAttributes(Model model, @RequestParam("attribute") String attribute) {
         model.addAttribute("modelAttribute", attribute);
+        return "home";
+    }
+```
+## With *FlashAttributes*
+```java
+    @RequestMapping(value="/redirectWithFlashAttributes")
+    public String sendDataUsingFlashAttributes(@ModelAttribute Project project, RedirectAttributes attributes) {
+        attributes.addFlashAttribute("project", project);
+        return "redirect:/redirectedUrl";
+    }
+```
+* After the redirect, flash attributes are automatically added to the **model** of the controller that serves the target URL
+* Get data
+```java
+    @RequestMapping(value="/redirectedUrl")
+    public String getDataFromFlashAttributes(@Model model, @ModelAttribute Project project) {
+        model.addAttribute("currentProject", project);
         return "home";
     }
 ```
