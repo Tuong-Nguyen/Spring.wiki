@@ -1,0 +1,2 @@
+Interceptors are for intercepting the controller methods. These are called before the control is passed to the controller method. We can intercept HTTP request and perform some actions on it and then hand over it to controller methods.
+In order to use `Interceptor`, we can implement `HandlerInterceptor `interface or extend `HandlerInterceptorAdapter `class and override the following three methods:
