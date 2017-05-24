@@ -4,7 +4,26 @@
 * Override `supports` and `validate` method
    * `supports`: check if a specific instance of a class can be validate from this validator'
    * `validate`: define the rules
+* EX:
+```java
+    @Override
+    public boolean supports(Class<?> clazz) {
+        return Account.class.equals(clazz);
+    }
 
+    @Override
+    public void validate(Object target, Errors errors) {
+        Account account = (Account) target;
+        String regex = "^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.*[@#$%^&+=])(?=\\S+$).{8,}$";
+        Pattern p = Pattern.compile(regex);
+        Matcher m = p.matcher(account.getPass());
+        if(!m.matches()){
+            errors.rejectValue("pass","account.pass", "The password must contain at least one lower case letter, one upper case letter, one digit and one of these special characters ~!@#$%^&*()_+");
+        }
+    }
+```
+* On that example the validation class support for `Account` class.
+* The `validate` method validate for the password.
 ## Indicate the controller use the validator
 * Init a binder
 * Add the validator to it
@@ -15,6 +34,8 @@ public void initBinder(WebDataBinder binder) {
     binder.addValidators(new MyValidator());
 }
 ```
+* if you have more than 1 Validator class in binder the and when you use `@Valid` the binder will find in list to get the validation class that support for the model class.
+
 ## Check valid a model attribute
 * Import `validation-api` library
 * Use **@Valid** annotation before @ModelAttribute parameter and add **Errors** as parameter
