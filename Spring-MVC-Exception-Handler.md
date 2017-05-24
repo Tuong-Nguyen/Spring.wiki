@@ -9,7 +9,7 @@
         return "exceptions/controllerExceptionHandler";
     }
 ```
-@ Or you can declare an class that implement Spring MVC Exception Handle Abtract classes.
+* Or you can declare an class that implement Spring MVC Exception Handle Abtract classes.
 ```java
 @Component
 public class GlobalException implements HandlerExceptionResolver {
