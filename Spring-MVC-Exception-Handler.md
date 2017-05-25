@@ -53,6 +53,8 @@ public class HttpExceptionHanler extends RuntimeException {
 }
 ```
 * If you want use global exception handle to handle an same exception form many controller you can declare an class that implement Spring MVC Exception Handle Abtract classes.
+* **Note: **
+* When you declare an exception class you must mark that class is an Bean object.
 ```java
 @Component
 public class GlobalException implements HandlerExceptionResolver {
@@ -75,7 +77,5 @@ class GlobalException {
     }
 }
 ```
-* **Note: **
-* When you declare an exception class you must mark that class is an Bean object.
 
 
