@@ -4,7 +4,7 @@
 # Using Exception Handler
 ### Throw Exception:
 * In your controller method:
-``java
+```java
     @RequestMapping(value = "/user/profile/{id}", method = RequestMethod.GET)
     public String getUserProfile(@ModelAttribute("account") Account account, @PathVariable("id") String id, Model model){
         account = service.getUserProfile(id);
@@ -54,7 +54,6 @@ public class HttpExceptionHanler extends RuntimeException {
 }
 ```
 * If you want use global exception handle to handle an same exception form many controller you can declare an class that implement Spring MVC Exception Handle Abtract classes.
-* **Note: **
 * When you declare an exception class you must mark that class is an Bean object.
 ```java
 @Component
