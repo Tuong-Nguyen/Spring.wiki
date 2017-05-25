@@ -1,5 +1,6 @@
 # Exception Handler
 * Exception handler in spring MVC is use to control the exceptions in our code.
+* To learn more about exception hanlder you can look at [here](https://spring.io/blog/2013/11/01/exception-handling-in-spring-mvc)
 # Using Exception Handler
 ### Throw Exception:
 * In your controller method:
