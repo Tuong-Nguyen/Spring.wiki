@@ -14,7 +14,7 @@
         return "account/userprofile";
     }
 ```
-* You can throw another exceptions such as: `NullPointerException`, `DataIntegrityViolationException`, etc.
+* You can throw another exceptions such as: `NullPointerException`, `SQLException` etc.
 ### Exception Handler:
 * In the controller class you declare an method to control exception with annotation `@ExceptionHandler`
 ```java
@@ -24,7 +24,7 @@
     }
 ```
 * In `@ExceptionHandler(NullPointerException.class)` the `NullPointerException.class` is use to specify the method that will be calll when you throw an exception.
-* You can you another exception class such as: `DataIntegrityViolationException.class`, `SQLException.class`, `DataAccessException.class`, `Exception.class`, etc.
+* You can you another exception class such as: `SQLException.class`, `DataAccessException.class`, `Exception.class`, etc.
 * Or you can declare an custom exception class by `RuntimeException` base class:
 ```java
 public class HttpExceptionHanler extends RuntimeException {
