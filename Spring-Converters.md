@@ -34,4 +34,4 @@ In WebConfig file, override addFormaters() method and add Converter.
     }
 ```
 
-With above declaration, application will automatically convert all values from request in String to Date if data type of that field is Date.
+With above declaration, application will automatically convert all values from request in String to Date if data type of that field in model is Date.
