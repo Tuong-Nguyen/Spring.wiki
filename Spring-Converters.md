@@ -1,8 +1,9 @@
 Spring introduces a simple Converter interface that can convert request String values to Controller method parameter values of any Object
 
-Creating a Converter
+## Creating a Converter
 
 Implement Converter<String, T> and override convert() method.
+String can be converted to the T return type.
 
 ```java
 public class VNDateConverter implements Converter<String, Date> {
@@ -20,9 +21,8 @@ public class VNDateConverter implements Converter<String, Date> {
     }
 }
 ```
-With parameters in Converter interface, String can be converted to the T return type.
 
-Registering Converter
+## Registering Converter
 
 In WebConfig file, override addFormaters() method and add Converter.
 ```java
