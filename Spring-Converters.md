@@ -3,6 +3,7 @@ Spring introduces a simple Converter interface that can convert request String v
 Creating a Converter
 
 Implement Converter<String, T> and override convert() method.
+
 ```java
 public class VNDateConverter implements Converter<String, Date> {
     @Override
@@ -19,6 +20,7 @@ public class VNDateConverter implements Converter<String, Date> {
     }
 }
 ```
+With parameters in Converter interface, String can be converted to the T return type.
 
 Registering Converter
 
@@ -32,4 +34,4 @@ In WebConfig file, override addFormaters() method and add Converter.
     }
 ```
 
-With above declaration, application will automatically convert all values from request in String to Date.
+With above declaration, application will automatically convert all values from request in String to Date if data type of that field is Date.
