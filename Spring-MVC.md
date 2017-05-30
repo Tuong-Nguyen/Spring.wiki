@@ -5,3 +5,4 @@
 * [Dependency Injection and unit test](https://github.com/Tuong-Nguyen/Spring/wiki/Dependency-injection-practice-and-unit-test)
 * [Unit test with Mock](https://github.com/Tuong-Nguyen/Spring/wiki/Unit-test-with-Mock)
 
+![Spring MVC summary](https://github.com/Tuong-Nguyen/Spring/blob/master/wiki_images/MVC_venn.png)
