@@ -6,6 +6,7 @@
 > spring-data-jpa |
 > hibernate-entitymanager |
 # Config Spring Data in Spring MVC project:
+In this config we use the H2 to soter our database.
 ```java
 @Configuration
 @EnableJpaRepositories("spitter.web.models")
