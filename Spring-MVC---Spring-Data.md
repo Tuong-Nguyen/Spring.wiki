@@ -59,10 +59,10 @@ public class WebConfig extends WebMvcConfigurerAdapter {
 }
 ```
 # Create An Entity
-> The `@Entity` annotation specify an entity class.
-> The `@Table(name = "USER")` annotation specify the table name it will be generated automatically by Hibernate
-> The `@Id` annotation specify the primary key of table.
-> The `@Column(name = "ID")` annotation specify the column name of table.
+* The `@Entity` annotation specify an entity class.
+* The `@Table(name = "USER")` annotation specify the table name it will be generated automatically by Hibernate
+* The `@Id` annotation specify the primary key of table.
+* The `@Column(name = "ID")` annotation specify the column name of table.
 ```java
 @Entity
 @Table(name = "USER")
@@ -83,5 +83,31 @@ public class User {
     @Column(name = "BIRTHDAY")
     private Date birthday;
     //get set method....
+}
+```
+# Create Repository
+* The Repository class is extended ib `JpaRepository` ( or `CrubRepository`, `MongoRepository`...) base class which provide the basic methods to work with database
+* To enable `@Repository` annotation you need config `@EnableJpaRepositories("spitter.web.models")` in web config
+```java
+@Repository
+public interface UserReponsitory extends JpaRepository<User, String> {
+}
+```
+# Use Repository
+```java
+@Service
+public class UserService {
+    @Autowired
+    private UserReponsitory reponsitory;
+
+    public List<User> findAll(){
+        return reponsitory.findAll();
+    }
+    public User findOne(String id){
+        return reponsitory.findOne(id);
+    }
+    public User save(User user){
+        return reponsitory.save(user);
+    }
 }
 ```
