@@ -6,7 +6,8 @@
 > spring-data-jpa |
 > hibernate-entitymanager |
 # Config Spring Data in Spring MVC project:
-In this config we use the H2 to soter our database.
+> In this config we use the H2 to soter our database.
+> We use hibernate to generate the database automatically.
 ```java
 @Configuration
 @EnableJpaRepositories("spitter.web.models")
@@ -55,5 +56,32 @@ Import `DataConfiguration` to web config
 @Import(DataConfiguration.class) //import DataConfiguration
 public class WebConfig extends WebMvcConfigurerAdapter {
 ...
+}
+```
+# Create An Entity
+> The `@Entity` annotation specify an entity class.
+> The `@Table(name = "USER")` annotation specify the table name it will be generated automatically by Hibernate
+> The `@Id` annotation specify the primary key of table.
+> The `@Column(name = "ID")` annotation specify the column name of table.
+```java
+@Entity
+@Table(name = "USER")
+public class User {
+    @Id
+    @Column(name = "ID")
+    private String userId;
+    @Column(name = "PASS")
+    private  String password;
+
+    private String retypePassWord;
+    @Column(name = "NAME")
+    private String userName;
+    @Column(name = "EMAIL")
+    private String email;
+    @Column(name = "GENDER")
+    private String gender;
+    @Column(name = "BIRTHDAY")
+    private Date birthday;
+    //get set method....
 }
 ```
