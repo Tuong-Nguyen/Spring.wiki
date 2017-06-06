@@ -122,3 +122,18 @@ public class UserService {
     }
 }
 ```
+# How to view datasource in IntelliJ:
+* To view the datasource you must add JPA Facet in you Project Structure:
+> * Click 'File' -> 'Project Structure...' menu.
+> * In 'Project Structure' window choose 'Facets' then click '+' button -> 'JPA' to add JPA Facet.
+* Now you can open 'Presistence' window tool:
+> * CLick 'View' -> 'Tool Windows' then select 'Presistence' in the dropdown menu.
+* In your 'Presistence' window you can watch the entities you declared. And you can watch the ER Diagram, execute an SQL query form Console window.
+### Note
+* If you couldn't execute SQL qurey you must check the EntityManagerFactory's assign datasource.
+> * Right click 'entityManagerFactory' then select 'Assign Data Source ...' in the popup menu.
+> * In 'Assign Data Source' choose an datasource to assign.
+* If you don't have an data source you can create in 'DataSource' tool window:
+> * In 'View' -> 'Tool Windows...' select 'DataSource'.
+> * In 'DataSource' window click '+' button to add new data source.
+
