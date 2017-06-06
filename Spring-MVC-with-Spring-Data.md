@@ -46,7 +46,18 @@ public class DataConfiguration {
     }
 }
 ```
-Import `DataConfiguration` to web config
+* The `public DataSource dataSource()` function define an datasource where will store our application data.
+> When you use `EmbeddedDatabaseBuilder` the datasource url default is: 'jdbc:h2:mem:testdb' and it is memory database.
+> You can use another `DataSource` to config your database:
+> ```java
+        JdbcDataSource dataSource = new JdbcDataSource();
+        dataSource.setURL("jdbc:h2:file:D:/workspace/demoJPA");
+        dataSource.setUser("sa");
+        dataSource.setPassword("");
+        return dataSource;
+```
+
+* Import `DataConfiguration` to web config
 ```java
 
 @Configuration
