@@ -116,7 +116,7 @@ public class Lesson {
 
 **inverseJoinColumns** refers to the column of inverse side of relationship (LESSON_ID).
 
-Fetching
+## Fetching
 
 Pay attention to `fetch = FetchType.LAZY` argument in the @ManyToMany annotation. Here we are informing Hibernate to lazy load the list of lessons. With this setup, a query to load the list will be fired only when it is first accessed.
 It 's a good way avoid fetching all connected object graph which is an expensive operation.
@@ -125,11 +125,22 @@ With JPA, not only we can fetch entities from database, but we can also fetch en
  - EAGER
  - LAZY
 
-EAGER fetching means that associations are always retrieved along with their parent entity. It is very bad for performance.
-So, it is better to use LAZY fetching but it can result in **LazyInitializationException** if getting the list of lessons isn't in transaction with Hibernate.
-Solution:
- - Getting lessons in method Hibernate.intialize(Course.getLessons()).
- - Using @Transactional annotation for the Controller class or Service classes.
- - Using JOIN FETCH directive in SQL.
+**EAGER** fetching means that associations are always retrieved along with their parent entity. It is very bad for performance.
+
+So, it is better to use **LAZY** fetching but it can result in **LazyInitializationException** if getting the list of lessons isn't in transaction with Hibernate.
+
+**Solution:**
+ - Getting lessons in method `Hibernate.intialize(Course.getLessons())`.
+ - Using `@Transactional` annotation for the Controller class or Service classes.
+ - Using `JOIN FETCH` directive like in the following query:
+```java
+courses = entityManager.createQuery(
+    "select c " +
+    "from Course c " +
+    "join fetch c.lessons " +
+    "where c.title = :title", Course.class)
+.setParameter("title", title)
+.getResultList();
+```
 
 
